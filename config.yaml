@@ -1,0 +1,7 @@
+# An environment variable can override each value: see .env.example.
+# "~" means your home folder. Large files stay outside the repository.
+data_dir: ~/.cache/loganalyzer/data
+model_path: ~/.cache/loganalyzer/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+embedder_path: ~/.cache/loganalyzer/models/all-MiniLM-L6-v2
+knowledge_dir: knowledge
+threads: null  # CPU threads for the LLM; null = automatic
