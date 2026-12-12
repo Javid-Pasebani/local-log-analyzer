@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-log-analyzer"
+version = "0.1.0"
+description = "Private, offline log analysis: anomaly detection plus explanations from a local LLM."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "python-dotenv==1.2.4",
+    "PyYAML==6.0.4",
+    "scikit-learn==1.7.2",
+    "sentence-transformers==6.3.0",
+    "torch==2.14.1",
+]
+
+[project.optional-dependencies]
+llm = ["llama-cpp-python==0.3.38"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.scripts]
+loganalyzer = "loganalyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W: style, F: real mistakes, I: import order, UP: modern syntax, B: likely bugs
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["loganalyzer", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = ["slow: trains every detector on the sample log (a few seconds)"]

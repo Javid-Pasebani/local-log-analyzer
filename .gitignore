@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local settings
+.env
+.vscode/
+
+# Data, models and results are downloaded or generated, never committed
+/data/
+/models/
+/results/
+*.gguf
+*.zip
+*.log
+!tests/fixtures/*.log
